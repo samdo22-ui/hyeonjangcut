@@ -8,6 +8,11 @@
 - 데이터: `data/` 폴더 전체(DB와 사진). 백업은 이 폴더를 복사한다.
 - 환경 변수: `PORT`, `DATA_DIR`, `HOST`(기본 `127.0.0.1`: 이 컴퓨터에서만 접속)
 
+## 임시 주소로 보여주기 (무료, 시험용)
+
+`powershell -ExecutionPolicy Bypass -File share.ps1`을 실행하면 `https://….trycloudflare.com` 주소가 나온다. 끄려면 Ctrl+C.
+켤 때마다 주소가 바뀌고 PC가 꺼지면 끊기므로 실제 고객 보고서에는 쓰지 않는다.
+
 ## Railway 배포
 
 1. Railway에서 New Project → GitHub 저장소를 고른다. `Dockerfile`로 자동 빌드된다. 볼륨이 없으면 첫 배포는 일부러 실패한다.

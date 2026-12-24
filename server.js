@@ -64,9 +64,9 @@ async function checkPassword(pw, stored) {
   return crypto.timingSafeEqual(Buffer.from(actual), Buffer.from(stored));
 }
 
-// In production the HTTPS proxy (Railway's edge) overwrites X-Real-IP, so visitors cannot forge it.
+// In production the HTTPS proxy overwrites this header, so visitors cannot forge it. Railway: X-Real-IP, Cloudflare: CF-Connecting-IP.
 function clientIp(req) {
-  const ip = (process.env.NODE_ENV === 'production' && req.headers['x-real-ip']) || req.socket.remoteAddress;
+  const ip = (process.env.NODE_ENV === 'production' && req.headers[process.env.IP_HEADER || 'x-real-ip']) || req.socket.remoteAddress;
   // One IPv6 customer holds a whole /64, so count by that prefix.
   return ip.includes(':') && !ip.includes('.') ? ip.split(':').slice(0, 4).join(':') : ip;
 }
